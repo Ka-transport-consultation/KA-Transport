@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,7 +8,9 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Roboto:wght@400;500;700;900&display=swap"
+        rel="stylesheet">
     <style>
         :root {
             --primary-color: #1a5f7a;
@@ -19,17 +22,17 @@
             --gradient-accent: linear-gradient(135deg, #ff9a3c 0%, #ff7a00 100%);
             --gradient-success: linear-gradient(135deg, #57cc99 0%, #2a9d8f 100%);
         }
-        
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
-        
+
         html {
             scroll-behavior: smooth;
         }
-        
+
         body {
             font-family: 'Roboto', sans-serif;
             background-color: #f5f7fa;
@@ -37,130 +40,151 @@
             line-height: 1.6;
             overflow-x: hidden;
         }
-        
-        h1, h2, h3, h4, h5 {
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5 {
             font-family: 'Poppins', sans-serif;
             font-weight: 800;
         }
-        
+
         .responsive-heading {
             font-size: clamp(2rem, 6vw, 4rem);
             line-height: 1.1;
             letter-spacing: -0.5px;
         }
-        
+
         .responsive-subheading {
             font-size: clamp(1.5rem, 4vw, 3rem);
             line-height: 1.2;
         }
-        
+
         .responsive-text {
             font-size: clamp(1rem, 2.5vw, 1.3rem);
         }
-        
+
         .responsive-small {
             font-size: clamp(0.85rem, 2vw, 1rem);
         }
-        
+
         @keyframes float3D {
-            0%, 100% {
+
+            0%,
+            100% {
                 transform: translate3d(0, 0, 0) rotateX(0) rotateY(0);
             }
+
             25% {
                 transform: translate3d(5px, -10px, 5px) rotateX(5deg) rotateY(5deg);
             }
+
             50% {
                 transform: translate3d(0, -15px, 10px) rotateX(0) rotateY(10deg);
             }
+
             75% {
                 transform: translate3d(-5px, -10px, 5px) rotateX(-5deg) rotateY(5deg);
             }
         }
-        
+
         @keyframes morph {
-            0%, 100% {
+
+            0%,
+            100% {
                 border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
             }
+
             50% {
                 border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
             }
         }
-        
+
         @keyframes shine {
             0% {
                 background-position: -200% center;
             }
+
             100% {
                 background-position: 200% center;
             }
         }
-        
+
         @keyframes particles {
             0% {
                 transform: translateY(0) rotate(0deg);
                 opacity: 1;
             }
+
             100% {
                 transform: translateY(-1000px) rotate(720deg);
                 opacity: 0;
             }
         }
-        
+
         @keyframes glowPulse {
-            0%, 100% {
+
+            0%,
+            100% {
                 box-shadow: 0 0 20px rgba(87, 204, 153, 0.5),
-                            0 0 40px rgba(87, 204, 153, 0.3),
-                            0 0 60px rgba(87, 204, 153, 0.1);
+                    0 0 40px rgba(87, 204, 153, 0.3),
+                    0 0 60px rgba(87, 204, 153, 0.1);
             }
+
             50% {
                 box-shadow: 0 0 30px rgba(87, 204, 153, 0.8),
-                            0 0 60px rgba(87, 204, 153, 0.5),
-                            0 0 90px rgba(87, 204, 153, 0.2);
+                    0 0 60px rgba(87, 204, 153, 0.5),
+                    0 0 90px rgba(87, 204, 153, 0.2);
             }
         }
-        
+
         @keyframes gradientShift {
             0% {
                 background-position: 0% 50%;
             }
+
             50% {
                 background-position: 100% 50%;
             }
+
             100% {
                 background-position: 0% 50%;
             }
         }
-        
+
         @keyframes flipIn {
             0% {
                 transform: perspective(400px) rotateY(90deg);
                 opacity: 0;
             }
+
             100% {
                 transform: perspective(400px) rotateY(0deg);
                 opacity: 1;
             }
         }
-        
+
         @keyframes countUpEffect {
             from {
                 transform: scale(0.5);
                 opacity: 0;
             }
+
             to {
                 transform: scale(1);
                 opacity: 1;
             }
         }
-        
+
         .will-change-transform {
             will-change: transform;
         }
-        
+
         .will-change-opacity {
             will-change: opacity;
         }
-        
+
         .header {
             background: var(--gradient-primary);
             color: white;
@@ -173,17 +197,17 @@
             backdrop-filter: blur(10px);
             transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
         }
-        
+
         .header.scrolled {
             padding: 0.7rem 0;
             background: rgba(10, 38, 71, 0.95);
         }
-        
+
         .logo-container {
             display: flex;
             align-items: center;
         }
-        
+
         .company-logo {
             height: clamp(45px, 8vw, 65px);
             width: auto;
@@ -194,12 +218,12 @@
             transition: all 0.3s ease;
             filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.3));
         }
-        
+
         .company-logo:hover {
             animation: morph 3s ease-in-out infinite;
             filter: drop-shadow(0 8px 25px rgba(255, 154, 60, 0.5));
         }
-        
+
         .logo-text {
             font-size: clamp(1.3rem, 4vw, 2rem);
             font-weight: 900;
@@ -212,7 +236,7 @@
             -webkit-text-fill-color: transparent;
             animation: shine 3s linear infinite;
         }
-        
+
         .hero {
             background: linear-gradient(rgba(10, 38, 71, 0.9), rgba(26, 95, 122, 0.95));
             background-size: cover;
@@ -227,7 +251,7 @@
             display: flex;
             align-items: center;
         }
-        
+
         .hero-particles {
             position: absolute;
             top: 0;
@@ -236,20 +260,20 @@
             height: 100%;
             pointer-events: none;
         }
-        
+
         .particle {
             position: absolute;
             background: rgba(255, 255, 255, 0.1);
             border-radius: 50%;
             animation: particles 15s linear infinite;
         }
-        
+
         .hero h1 {
             text-shadow: 4px 4px 12px rgba(0, 0, 0, 0.6);
             position: relative;
             z-index: 2;
         }
-        
+
         .hero-badge {
             display: inline-block;
             background: var(--gradient-accent);
@@ -265,7 +289,7 @@
             z-index: 2;
             overflow: hidden;
         }
-        
+
         .hero-badge:before {
             content: '';
             position: absolute;
@@ -276,23 +300,23 @@
             background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
             transition: 0.5s;
         }
-        
+
         .hero-badge:hover:before {
             left: 100%;
         }
-        
+
         .hero-badge:hover {
             transform: translateY(-5px) scale(1.05);
             box-shadow: 0 15px 40px rgba(255, 154, 60, 0.7);
         }
-        
+
         .achievements-section {
             padding: clamp(5rem, 12vw, 8rem) 0;
             background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
             position: relative;
             overflow: hidden;
         }
-        
+
         .achievements-section:before {
             content: '';
             position: absolute;
@@ -302,14 +326,14 @@
             height: 100%;
             background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M 50 0 L 0 0 0 50" fill="none" stroke="rgba(26, 95, 122, 0.05)" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(%23grid)"/></svg>');
         }
-        
+
         .achievement-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: clamp(1.5rem, 4vw, 2.5rem);
             margin-top: clamp(2rem, 6vw, 4rem);
         }
-        
+
         .achievement-card {
             background: white;
             border-radius: 20px;
@@ -321,13 +345,13 @@
             border: 1px solid rgba(255, 255, 255, 0.2);
             backdrop-filter: blur(10px);
         }
-        
+
         .achievement-card:hover {
             transform: translateY(-15px) scale(1.02);
             box-shadow: 0 25px 60px rgba(0, 0, 0, 0.15);
             animation: glowPulse 2s infinite;
         }
-        
+
         .achievement-card:before {
             content: '';
             position: absolute;
@@ -340,11 +364,11 @@
             transition: transform 0.6s ease;
             transform-origin: left;
         }
-        
+
         .achievement-card:hover:before {
             transform: scaleX(1);
         }
-        
+
         .achievement-icon {
             width: clamp(70px, 15vw, 100px);
             height: clamp(70px, 15vw, 100px);
@@ -359,7 +383,7 @@
             box-shadow: 0 10px 25px rgba(26, 95, 122, 0.3);
             animation: float3D 4s ease-in-out infinite;
         }
-        
+
         .achievement-number {
             font-size: clamp(2.5rem, 7vw, 4rem);
             font-weight: 900;
@@ -372,18 +396,18 @@
             display: inline-block;
             animation: countUpEffect 0.8s ease-out;
         }
-        
+
         .achievement-number.animated {
             animation: countUpEffect 0.8s ease-out;
         }
-        
+
         .achievement-label {
             font-size: clamp(1.1rem, 3vw, 1.4rem);
             font-weight: 700;
             color: var(--dark-color);
             margin-bottom: 0.5rem;
         }
-        
+
         .achievement-progress {
             height: 8px;
             background: #f0f0f0;
@@ -392,7 +416,7 @@
             overflow: hidden;
             position: relative;
         }
-        
+
         .achievement-progress-fill {
             height: 100%;
             background: var(--gradient-success);
@@ -401,7 +425,7 @@
             position: relative;
             transition: width 2s cubic-bezier(0.4, 0, 0.2, 1);
         }
-        
+
         .achievement-progress-fill:after {
             content: '';
             position: absolute;
@@ -412,7 +436,7 @@
             background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
             animation: shine 2s infinite linear;
         }
-        
+
         .milestone-flip-cards {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -420,12 +444,12 @@
             margin-top: 3rem;
             perspective: 1000px;
         }
-        
+
         .flip-card {
             height: 200px;
             perspective: 1000px;
         }
-        
+
         .flip-card-inner {
             position: relative;
             width: 100%;
@@ -434,12 +458,13 @@
             transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
             transform-style: preserve-3d;
         }
-        
+
         .flip-card:hover .flip-card-inner {
             transform: rotateY(180deg);
         }
-        
-        .flip-card-front, .flip-card-back {
+
+        .flip-card-front,
+        .flip-card-back {
             position: absolute;
             width: 100%;
             height: 100%;
@@ -452,25 +477,25 @@
             align-items: center;
             box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
         }
-        
+
         .flip-card-front {
             background: var(--gradient-primary);
             color: white;
         }
-        
+
         .flip-card-back {
             background: white;
             color: var(--dark-color);
             transform: rotateY(180deg);
         }
-        
+
         .timeline-container {
             position: relative;
             max-width: 1200px;
             margin: 4rem auto;
             padding: 2rem 0;
         }
-        
+
         .timeline-container:before {
             content: '';
             position: absolute;
@@ -482,24 +507,24 @@
             background: var(--gradient-primary);
             border-radius: 2px;
         }
-        
+
         .timeline-item {
             position: relative;
             width: 50%;
             padding: 2rem;
             animation: flipIn 0.8s ease-out both;
         }
-        
+
         .timeline-item:nth-child(odd) {
             left: 0;
             padding-right: 4rem;
         }
-        
+
         .timeline-item:nth-child(even) {
             left: 50%;
             padding-left: 4rem;
         }
-        
+
         .timeline-content {
             background: white;
             padding: 2rem;
@@ -507,7 +532,7 @@
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
             position: relative;
         }
-        
+
         .timeline-content:before {
             content: '';
             position: absolute;
@@ -518,21 +543,21 @@
             border-radius: 50%;
             box-shadow: 0 0 20px rgba(87, 204, 153, 0.5);
         }
-        
+
         .timeline-item:nth-child(odd) .timeline-content:before {
             right: -40px;
         }
-        
+
         .timeline-item:nth-child(even) .timeline-content:before {
             left: -40px;
         }
-        
+
         .vehicle-section {
             padding: clamp(5rem, 12vw, 8rem) 0;
             background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
             position: relative;
         }
-        
+
         .vehicle-card {
             border-radius: 20px;
             overflow: hidden;
@@ -543,12 +568,12 @@
             height: 100%;
             position: relative;
         }
-        
+
         .vehicle-card:hover {
             transform: translateY(-20px) scale(1.02);
             box-shadow: 0 30px 70px rgba(0, 0, 0, 0.2);
         }
-        
+
         .vehicle-img {
             height: clamp(200px, 45vw, 300px);
             background-color: #eee;
@@ -558,11 +583,11 @@
             position: relative;
             overflow: hidden;
         }
-        
+
         .vehicle-card:hover .vehicle-img {
             transform: scale(1.1);
         }
-        
+
         .vehicle-img:after {
             content: '';
             position: absolute;
@@ -570,9 +595,9 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.1) 100%);
+            background: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.1) 100%);
         }
-        
+
         .contact-section {
             padding: clamp(5rem, 12vw, 8rem) 0;
             background: var(--gradient-primary);
@@ -580,7 +605,7 @@
             position: relative;
             overflow: hidden;
         }
-        
+
         .contact-section:before {
             content: '';
             position: absolute;
@@ -590,28 +615,28 @@
             height: 100%;
             background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><path fill="rgba(255,255,255,0.03)" d="M0 0h1000v1000H0z"/><path fill="rgba(255,255,255,0.05)" d="M0 0l1000 1000M1000 0L0 1000"/></svg>');
         }
-        
+
         .footer {
             background: var(--dark-color);
             color: white;
             padding: clamp(3rem, 8vw, 5rem) 0 clamp(1.5rem, 4vw, 2rem);
             position: relative;
         }
-        
+
         .footer-logo {
             height: 50px;
             width: auto;
             margin-right: 10px;
             border-radius: 8px;
         }
-        
+
         .footer-logo-text {
             font-size: 1.5rem;
             font-weight: 700;
             color: white;
             display: inline-block;
         }
-        
+
         .back-to-top {
             position: fixed;
             bottom: 30px;
@@ -633,112 +658,363 @@
             transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
             border: none;
         }
-        
+
         .back-to-top.visible {
             opacity: 1;
             visibility: visible;
         }
-        
+
         .back-to-top:hover {
             transform: translateY(-5px) scale(1.1);
             box-shadow: 0 15px 40px rgba(255, 154, 60, 0.6);
         }
-        
+
         .contact-item {
             display: flex;
             align-items: center;
             margin-bottom: 1.5rem;
         }
-        
+
         .contact-item i {
             min-width: 40px;
         }
-        
+
         .vehicle-features {
             list-style: none;
             padding-left: 0;
         }
-        
+
         .vehicle-features li {
             margin-bottom: 0.5rem;
         }
-        
+
         @media (max-width: 992px) {
             .timeline-container:before {
                 left: 30px;
             }
-            
+
             .timeline-item {
                 width: 100%;
                 left: 0 !important;
                 padding: 2rem 2rem 2rem 6rem !important;
             }
-            
+
             .timeline-content:before {
                 left: -40px !important;
             }
         }
-        
+
         @media (max-width: 768px) {
             .achievement-grid {
                 grid-template-columns: 1fr;
             }
-            
+
             .milestone-flip-cards {
                 grid-template-columns: 1fr;
             }
-            
+
             .vehicle-card {
                 margin-bottom: 2rem;
             }
-            
+
             .flip-card {
                 height: 180px;
             }
         }
-        
+
         @media (max-width: 576px) {
             .hero {
                 min-height: 90vh;
             }
-            
+
             .achievement-card {
                 padding: 1.5rem;
             }
-            
+
             .flip-card {
                 height: 160px;
             }
         }
-        
+
         .lazy-image {
             opacity: 0;
             transition: opacity 0.5s ease;
         }
-        
+
         .lazy-image.loaded {
             opacity: 1;
         }
-        
+
         @media (prefers-reduced-motion: reduce) {
             * {
                 animation-duration: 0.01ms !important;
                 animation-iteration-count: 1 !important;
                 transition-duration: 0.01ms !important;
             }
-            
+
             .achievement-card,
             .vehicle-card,
             .flip-card-inner {
                 transition: none !important;
             }
         }
-        .phone-icon {
-    font-size: 2rem;
-}
 
+        .phone-icon {
+            font-size: 2rem;
+        }
+
+        /* Premium Booking Section Styles */
+        .booking-section {
+            padding: clamp(5rem, 12vw, 8rem) 0;
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Floating Background Shapes */
+        .bg-shape {
+            position: absolute;
+            filter: blur(50px);
+            z-index: 1;
+            opacity: 0.5;
+            animation: floatShape 20s infinite alternate;
+        }
+
+        .shape-1 {
+            top: -10%;
+            left: -10%;
+            width: 300px;
+            height: 300px;
+            background: rgba(87, 204, 153, 0.4);
+            border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+        }
+
+        .shape-2 {
+            bottom: -10%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: rgba(26, 95, 122, 0.4);
+            border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+            animation-delay: -5s;
+        }
+
+        @keyframes floatShape {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+
+            100% {
+                transform: translate(50px, 50px) rotate(20deg);
+            }
+        }
+
+        .booking-container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            padding: clamp(2rem, 5vw, 4rem);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .booking-title {
+            color: white;
+            text-align: center;
+            margin-bottom: 0.5rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            background: linear-gradient(to right, #fff, #57cc99);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Animated Input Groups */
+        .input-group-animate {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+        .input-group-animate .form-control,
+        .input-group-animate .form-select {
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 0;
+            padding: 1rem 0;
+            color: white;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: none;
+        }
+
+        .input-group-animate .form-control:focus,
+        .input-group-animate .form-select:focus {
+            background: transparent;
+            border-bottom-color: #57cc99;
+            box-shadow: 0 10px 20px -10px rgba(87, 204, 153, 0.2);
+        }
+
+        .input-group-animate label {
+            position: absolute;
+            top: 1rem;
+            left: 0;
+            color: rgba(255, 255, 255, 0.6);
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+
+        .input-group-animate .form-control:focus~label,
+        .input-group-animate .form-control:not(:placeholder-shown)~label,
+        .input-group-animate .form-select:valid~label {
+            top: -20px;
+            font-size: 0.85rem;
+            color: #57cc99;
+        }
+
+        /* Selecting dropdown text color */
+        .input-group-animate .form-select option {
+            background: #0a2647;
+            color: white;
+        }
+
+        /* Glowing Button */
+        .btn-book {
+            background: linear-gradient(45deg, #1a5f7a, #57cc99);
+            color: white;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 1.2rem 3rem;
+            border-radius: 50px;
+            border: none;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 30px rgba(87, 204, 153, 0.3);
+            margin-top: 1rem;
+        }
+
+        .btn-book:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: 0.5s;
+        }
+
+        .btn-book:hover:before {
+            left: 100%;
+        }
+
+        .btn-book:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(87, 204, 153, 0.5);
+        }
+
+        /* Success Animation Area */
+        .success-overlay {
+            display: none;
+            text-align: center;
+            color: white;
+            animation: fadeIn 0.5s ease;
+            padding: 2rem 0;
+        }
+
+        .success-icon {
+            font-size: 6rem;
+            color: #57cc99;
+            margin-bottom: 2rem;
+            filter: drop-shadow(0 0 20px rgba(87, 204, 153, 0.5));
+            animation: bounceIn 1.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .owner-contact {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 900;
+            background: linear-gradient(to right, #fff, #57cc99, #fff);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 2rem 0;
+            animation: shine 3s linear infinite;
+        }
+
+        .contact-card-anim {
+            background: rgba(255, 255, 255, 0.95);
+            color: #333;
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            display: inline-block;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+            animation: slideUp 0.8s ease-out;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(10px);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes bounceIn {
+            0% {
+                transform: scale(0);
+            }
+
+            50% {
+                transform: scale(1.2);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
     </style>
 </head>
+
 <body>
     <header class="header" id="header">
         <div class="container">
@@ -750,10 +1026,10 @@
                     </div>
                 </div>
                 <div class="d-none d-md-block">
-    <h5 class="mb-0 responsive-small">
-        <span class="phone-icon">📞</span> Call: 81222 68701
-    </h5>
-</div>
+                    <h5 class="mb-0 responsive-small">
+                        <span class="phone-icon">📞</span> Call: 81222 68701
+                    </h5>
+                </div>
 
             </div>
         </div>
@@ -766,7 +1042,9 @@
                 Reliable Transport Solutions Since 1988
             </h1>
             <p class="responsive-text mt-4" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
-                With over 35+ years of experience, Ka Transport Logistics offers premium transportation services with a fleet of well-maintained vehicles. We ensure safe, timely, and cost-effective delivery for all your logistics needs.
+                With over 35+ years of experience, Ka Transport Logistics offers premium transportation services with a
+                fleet of well-maintained vehicles. We ensure safe, timely, and cost-effective delivery for all your
+                logistics needs.
             </p>
             <div class="hero-badge" data-aos="zoom-in" data-aos-duration="1000" data-aos-delay="400">
                 <i class="fas fa-bolt"></i> Fast & Reliable Delivery
@@ -785,7 +1063,7 @@
             <p class="text-center responsive-text mb-5" data-aos="fade-up" data-aos-delay="200">
                 Three decades of trust, reliability, and exceptional service
             </p>
-            
+
             <div class="achievement-grid">
                 <div class="achievement-card" data-aos="flip-left" data-aos-delay="0">
                     <div class="achievement-icon">
@@ -801,7 +1079,7 @@
                         <i class="fas fa-chart-line text-success"></i> 25% growth YoY
                     </div>
                 </div>
-                
+
                 <div class="achievement-card" data-aos="flip-left" data-aos-delay="200">
                     <div class="achievement-icon">
                         <i class="fas fa-users"></i>
@@ -816,7 +1094,7 @@
                         <i class="fas fa-star text-warning"></i> 98% satisfaction rate
                     </div>
                 </div>
-                
+
                 <div class="achievement-card" data-aos="flip-left" data-aos-delay="400">
                     <div class="achievement-icon">
                         <i class="fas fa-calendar-alt"></i>
@@ -832,7 +1110,7 @@
                     </div>
                 </div>
             </div>
-            
+
             <div class="milestone-flip-cards" data-aos="fade-up" data-aos-delay="600">
                 <div class="flip-card">
                     <div class="flip-card-inner">
@@ -846,7 +1124,7 @@
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="flip-card">
                     <div class="flip-card-inner">
                         <div class="flip-card-front">
@@ -859,7 +1137,7 @@
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="flip-card">
                     <div class="flip-card-inner">
                         <div class="flip-card-front">
@@ -873,7 +1151,7 @@
                     </div>
                 </div>
             </div>
-            
+
             <div class="timeline-container" data-aos="fade-up" data-aos-delay="800">
                 <div class="timeline-item" data-aos="fade-right">
                     <div class="timeline-content">
@@ -881,21 +1159,21 @@
                         <p class="responsive-small mb-0">Company founded with single truck</p>
                     </div>
                 </div>
-                
+
                 <div class="timeline-item" data-aos="fade-left" data-aos-delay="200">
                     <div class="timeline-content">
                         <h5 class="responsive-small">2000</h5>
                         <p class="responsive-small mb-0">Expanded to 50+ vehicle fleet</p>
                     </div>
                 </div>
-                
+
                 <div class="timeline-item" data-aos="fade-right" data-aos-delay="400">
                     <div class="timeline-content">
                         <h5 class="responsive-small">2015</h5>
                         <p class="responsive-small mb-0">10,000+ orders milestone</p>
                     </div>
                 </div>
-                
+
                 <div class="timeline-item" data-aos="fade-left" data-aos-delay="600">
                     <div class="timeline-content">
                         <h5 class="responsive-small">2023</h5>
@@ -914,21 +1192,22 @@
             <p class="text-center responsive-text mb-5" data-aos="fade-up" data-aos-delay="200">
                 State-of-the-art vehicles for every transportation need
             </p>
-            
+
             <div class="row g-4">
                 <div class="col-lg-4 col-md-6">
                     <div class="vehicle-card" data-aos="zoom-in" data-aos-delay="0">
                         <div class="vehicle-img" style="background-image: url('ace.jpg');"></div>
                         <div class="p-4">
                             <h3 class="responsive-subheading">Tata Ace 5</h3>
-                            <p class="text-muted responsive-small">Perfect for small to medium load transportation with excellent fuel efficiency.</p>
-                            
+                            <p class="text-muted responsive-small">Perfect for small to medium load transportation with
+                                excellent fuel efficiency.</p>
+
                             <div class="vehicle-variants mb-3">
                                 <span class="badge bg-primary me-2">0.5 Ton</span>
                                 <span class="badge bg-primary me-2">1.0 Ton</span>
                                 <span class="badge bg-primary">1.5 Ton</span>
                             </div>
-                            
+
                             <ul class="vehicle-features responsive-small">
                                 <li><i class="fas fa-check-circle text-success"></i> Capacity: 0.5 - 1.5 Tons</li>
                                 <li><i class="fas fa-check-circle text-success"></i> Fuel Type: Diesel</li>
@@ -938,20 +1217,21 @@
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="col-lg-4 col-md-6">
                     <div class="vehicle-card" data-aos="zoom-in" data-aos-delay="200">
                         <div class="vehicle-img" style="background-image: url('eicher.jpg');"></div>
                         <div class="p-4">
                             <h3 class="responsive-subheading">Eicher Truck</h3>
-                            <p class="text-muted responsive-small">Robust and reliable medium-duty truck for intercity transportation.</p>
-                            
+                            <p class="text-muted responsive-small">Robust and reliable medium-duty truck for intercity
+                                transportation.</p>
+
                             <div class="vehicle-variants mb-3">
                                 <span class="badge bg-primary me-2">9 Ton</span>
                                 <span class="badge bg-primary me-2">12 Ton</span>
                                 <span class="badge bg-primary">16 Ton</span>
                             </div>
-                            
+
                             <ul class="vehicle-features responsive-small">
                                 <li><i class="fas fa-check-circle text-success"></i> Capacity: 9-16 Tons</li>
                                 <li><i class="fas fa-check-circle text-success"></i> Fuel Type: Diesel</li>
@@ -961,20 +1241,21 @@
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="col-lg-4 col-md-6">
                     <div class="vehicle-card" data-aos="zoom-in" data-aos-delay="400">
                         <div class="vehicle-img" style="background-image: url('truck.jpg');"></div>
                         <div class="p-4">
                             <h3 class="responsive-subheading">Tata Container Truck</h3>
-                            <p class="text-muted responsive-small">Heavy-duty container truck for large-scale transportation needs.</p>
-                            
+                            <p class="text-muted responsive-small">Heavy-duty container truck for large-scale
+                                transportation needs.</p>
+
                             <div class="vehicle-variants mb-3">
                                 <span class="badge bg-primary me-2">20 Ton</span>
                                 <span class="badge bg-primary me-2">30 Ton</span>
                                 <span class="badge bg-primary">40 Ton</span>
                             </div>
-                            
+
                             <ul class="vehicle-features responsive-small">
                                 <li><i class="fas fa-check-circle text-success"></i> Capacity: 20-40 Tons</li>
                                 <li><i class="fas fa-check-circle text-success"></i> Fuel Type: Diesel</li>
@@ -988,27 +1269,131 @@
         </div>
     </section>
 
+    <!-- Booking Section -->
+    <section class="booking-section" id="booking">
+        <!-- Floating Shapes -->
+        <div class="bg-shape shape-1"></div>
+        <div class="bg-shape shape-2"></div>
+
+        <div class="container">
+            <div class="booking-container" data-aos="zoom-in" data-aos-duration="1200">
+
+                <div id="bookingFormContainer">
+                    <h2 class="booking-title responsive-subheading">Book Your Transport</h2>
+                    <p class="text-center text-white mb-5 opacity-75">Premium Service • Secure • Fast</p>
+
+                    <form id="bookingForm" class="booking-form">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="input-group-animate">
+                                    <input type="text" class="form-control" name="name" id="name" placeholder=" "
+                                        required>
+                                    <label for="name">Your Name</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="input-group-animate">
+                                    <input type="tel" class="form-control" name="phone" id="phone" placeholder=" "
+                                        required>
+                                    <label for="phone">Contact Number</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="input-group-animate">
+                                    <input type="text" class="form-control" name="pickup" id="pickup" placeholder=" "
+                                        required>
+                                    <label for="pickup">Pickup Location</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="input-group-animate">
+                                    <input type="text" class="form-control" name="drop" id="drop" placeholder=" "
+                                        required>
+                                    <label for="drop">Drop Location</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="input-group-animate">
+                                    <select class="form-select" name="vehicle" id="vehicle" required>
+                                        <option value="" disabled selected></option>
+                                        <option value="Tata Ace 5">Tata Ace 5 (0.5 - 1.5 Ton)</option>
+                                        <option value="Eicher Truck">Eicher Truck (9 - 16 Ton)</option>
+                                        <option value="Tata Container">Tata Container (20 - 40 Ton)</option>
+                                        <option value="Other">Other Requirement</option>
+                                    </select>
+                                    <label for="vehicle">Select Vehicle Type</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="input-group-animate">
+                                    <!-- Use text for date to allow floating label easily or date with padding -->
+                                    <input type="date" class="form-control" name="date" id="date" required>
+                                    <!-- Label hidden or styled differently for date typically, keeping simple context -->
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="input-group-animate">
+                                    <textarea class="form-control" name="details" id="details" rows="2"
+                                        placeholder=" "></textarea>
+                                    <label for="details">Additional Details (Goods type, weight, etc.)</label>
+                                </div>
+                            </div>
+                            <div class="col-12 text-center">
+                                <button type="submit" class="btn-book">
+                                    Confirm Booking <i class="fas fa-paper-plane ms-2"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <div id="bookingSuccess" class="success-overlay">
+                    <div class="success-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h2 class="responsive-subheading mb-3">Booking Confirmed!</h2>
+                    <p class="mb-5 opacity-75">Thank you for choosing Ka Transport. We are working on your request.</p>
+
+                    <div class="contact-card-anim">
+                        <p class="mb-2 text-muted fw-bold">FOR IMMEDIATE PRIORITY SERVICE</p>
+                        <p class="mb-1">Call the Owner Directly</p>
+                        <div class="owner-contact">
+                            81222 68701
+                        </div>
+                        <div class="mt-3 text-muted small">
+                            <i class="fas fa-clock me-1"></i> Available 24/7 for urgent queries
+                        </div>
+                        <div class="mt-2 text-muted small">
+                            <i class="fas fa-envelope me-1"></i> kariyakaliammanconsulting@gmail.com
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
     <section class="contact-section" id="contact">
         <div class="container">
             <h2 class="section-title text-center responsive-subheading mb-4" data-aos="fade-up">
                 Get In Touch
             </h2>
-            
+
             <div class="row">
                 <div class="col-lg-6 mb-4 mb-lg-0">
                     <div class="contact-info p-4 rounded" data-aos="fade-right">
                         <h3 class="mb-4">Contact Details</h3>
-                        
-                  <div class="contact-item mb-4">
-    <span class="phone-icon me-3">📞</span>
-    <div>
-        <h5>Phone Numbers</h5>
-        <p class="responsive-text">81222 68701<br>99421 68701<br>80154 68701</p>
-    </div>
-</div>
+
+                        <div class="contact-item mb-4">
+                            <span class="phone-icon me-3">📞</span>
+                            <div>
+                                <h5>Phone Numbers</h5>
+                                <p class="responsive-text">81222 68701<br>99421 68701<br>80154 68701</p>
+                            </div>
+                        </div>
 
 
-                        
+
                         <div class="contact-item mb-4">
                             <i class="fas fa-envelope fa-2x me-3"></i>
                             <div>
@@ -1016,17 +1401,18 @@
                                 <p class="responsive-text">kariyakaliammanconsulting@gmail.com</p>
                             </div>
                         </div>
-                        
+
                         <div class="contact-item mb-4">
                             <i class="fas fa-map-marker-alt fa-2x me-3"></i>
                             <div>
                                 <h5>Office Address</h5>
-                                <p class="responsive-text">3/92-1, Ganaser Street,<br>Ganapathypalayam,<br>Tamil Nadu 641659</p>
+                                <p class="responsive-text">3/92-1, Ganaser Street,<br>Ganapathypalayam,<br>Tamil Nadu
+                                    641659</p>
                             </div>
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="col-lg-6">
                     <div class="contact-form p-4 rounded bg-white text-dark" data-aos="fade-left">
                         <h3 class="mb-4">Request a Quote</h3>
@@ -1050,7 +1436,8 @@
                                     </select>
                                 </div>
                                 <div class="col-12">
-                                    <textarea class="form-control" rows="4" placeholder="Your Requirements" required></textarea>
+                                    <textarea class="form-control" rows="4" placeholder="Your Requirements"
+                                        required></textarea>
                                 </div>
                                 <div class="col-12">
                                     <button type="submit" class="btn btn-primary btn-lg w-100">
@@ -1079,16 +1466,17 @@
                         Providing reliable transportation solutions across Tamil Nadu and beyond since 1988.
                     </p>
                 </div>
-                
+
                 <div class="col-lg-4 mb-4 mb-lg-0">
                     <h5 class="mb-3">Quick Links</h5>
                     <ul class="list-unstyled">
                         <li class="mb-2"><a href="#hero" class="text-white text-decoration-none scroll-to">Home</a></li>
-                        <li class="mb-2"><a href="#vehicles" class="text-white text-decoration-none scroll-to">Our Fleet</a></li>
+                        <li class="mb-2"><a href="#vehicles" class="text-white text-decoration-none scroll-to">Our
+                                Fleet</a></li>
                         <li><a href="#contact" class="text-white text-decoration-none scroll-to">Contact Us</a></li>
                     </ul>
                 </div>
-                
+
                 <div class="col-lg-4">
                     <h5 class="mb-3">Business Hours</h5>
                     <p class="responsive-small mb-0">
@@ -1101,10 +1489,12 @@
                     </div>
                 </div>
             </div>
-            
+
             <div class="text-center mt-5 pt-4 border-top border-white border-opacity-25">
                 <p class="mb-0 responsive-small">
                     &copy; 2023 Ka Transport Logistics and Reliability. All Rights Reserved.
+                    <span class="mx-2">|</span>
+                    <a href="admin.html" class="text-white-50 text-decoration-none small">Admin Portal</a>
                 </p>
             </div>
         </div>
@@ -1116,7 +1506,7 @@
 
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
-    
+
     <script>
         AOS.init({
             duration: 1000,
@@ -1124,8 +1514,8 @@
             mirror: true,
             offset: 100
         });
-        
-        document.addEventListener('DOMContentLoaded', function() {
+
+        document.addEventListener('DOMContentLoaded', function () {
             function lazyLoadImages() {
                 const images = document.querySelectorAll('.lazy-image');
                 const imageObserver = new IntersectionObserver((entries, observer) => {
@@ -1140,27 +1530,27 @@
                     rootMargin: '50px 0px',
                     threshold: 0.1
                 });
-                
+
                 images.forEach(img => imageObserver.observe(img));
             }
-            
+
             lazyLoadImages();
-            
+
             function createParticles() {
                 const container = document.getElementById('heroParticles');
                 const particleCount = 50;
-                
+
                 for (let i = 0; i < particleCount; i++) {
                     const particle = document.createElement('div');
                     particle.classList.add('particle');
-                    
+
                     const size = Math.random() * 15 + 5;
                     const posX = Math.random() * 100;
                     const posY = Math.random() * 100;
                     const delay = Math.random() * 5;
                     const duration = Math.random() * 20 + 10;
                     const opacity = Math.random() * 0.3 + 0.1;
-                    
+
                     particle.style.width = `${size}px`;
                     particle.style.height = `${size}px`;
                     particle.style.left = `${posX}%`;
@@ -1168,46 +1558,46 @@
                     particle.style.animationDelay = `${delay}s`;
                     particle.style.animationDuration = `${duration}s`;
                     particle.style.opacity = opacity;
-                    
+
                     container.appendChild(particle);
                 }
             }
-            
+
             createParticles();
-            
+
             function animateCounter(elementId, targetNumber, duration = 2000) {
                 const element = document.getElementById(elementId);
                 const startValue = 0;
                 const startTime = performance.now();
-                
+
                 function updateCounter(currentTime) {
                     const elapsedTime = currentTime - startTime;
                     const progress = Math.min(elapsedTime / duration, 1);
-                    
+
                     const easeOutBack = 1 + 2.70158 * Math.pow(progress - 1, 3) + 1.70158 * Math.pow(progress - 1, 2);
                     const currentValue = Math.floor(easeOutBack * targetNumber);
-                    
+
                     element.textContent = currentValue.toLocaleString();
-                    
+
                     if (progress < 1) {
                         requestAnimationFrame(updateCounter);
                     } else {
                         element.textContent = targetNumber.toLocaleString();
                         element.classList.add('animated');
-                        
+
                         if (targetNumber >= 10000) {
                             createConfetti();
                         }
                     }
                 }
-                
+
                 requestAnimationFrame(updateCounter);
             }
-            
+
             function createConfetti() {
                 const colors = ['#ff9a3c', '#57cc99', '#1a5f7a', '#ff6b6b'];
                 const confettiCount = 100;
-                
+
                 for (let i = 0; i < confettiCount; i++) {
                     const confetti = document.createElement('div');
                     confetti.style.position = 'fixed';
@@ -1220,37 +1610,37 @@
                     confetti.style.opacity = '0.8';
                     confetti.style.zIndex = '9999';
                     confetti.style.pointerEvents = 'none';
-                    
+
                     const animation = confetti.animate([
-                        { 
+                        {
                             transform: `translateY(0) rotate(0deg)`,
-                            opacity: 1 
+                            opacity: 1
                         },
-                        { 
+                        {
                             transform: `translateY(${window.innerHeight}px) rotate(${Math.random() * 720}deg)`,
-                            opacity: 0 
+                            opacity: 0
                         }
                     ], {
                         duration: Math.random() * 3000 + 2000,
                         easing: 'cubic-bezier(0.215, 0.61, 0.355, 1)'
                     });
-                    
+
                     document.body.appendChild(confetti);
                     animation.onfinish = () => confetti.remove();
                 }
             }
-            
+
             function initScrollAnimations() {
                 const observerOptions = {
                     threshold: 0.2,
                     rootMargin: '0px 0px -100px 0px'
                 };
-                
+
                 const observer = new IntersectionObserver((entries) => {
                     entries.forEach(entry => {
                         if (entry.isIntersecting) {
                             const card = entry.target;
-                            
+
                             const progressFill = card.querySelector('.achievement-progress-fill');
                             if (progressFill) {
                                 const width = progressFill.getAttribute('data-width');
@@ -1258,25 +1648,25 @@
                                     progressFill.style.width = `${width}%`;
                                 }, 300);
                             }
-                            
+
                             const counter = card.querySelector('.achievement-number');
                             if (counter && counter.id === 'ordersCount' && counter.textContent === '0') {
                                 animateCounter('ordersCount', 20000);
                                 animateCounter('clientsCount', 180);
                             }
-                            
+
                             observer.unobserve(card);
                         }
                     });
                 }, observerOptions);
-                
+
                 document.querySelectorAll('.achievement-card').forEach(card => {
                     observer.observe(card);
                 });
             }
-            
+
             initScrollAnimations();
-            
+
             function updateHeader() {
                 const header = document.getElementById('header');
                 if (window.scrollY > 100) {
@@ -1285,11 +1675,11 @@
                     header.classList.remove('scrolled');
                 }
             }
-            
+
             window.addEventListener('scroll', updateHeader);
-            
+
             const backToTop = document.getElementById('backToTop');
-            
+
             function updateBackToTop() {
                 if (window.scrollY > 300) {
                     backToTop.classList.add('visible');
@@ -1297,22 +1687,22 @@
                     backToTop.classList.remove('visible');
                 }
             }
-            
+
             window.addEventListener('scroll', updateBackToTop);
-            
+
             backToTop.addEventListener('click', () => {
                 window.scrollTo({
                     top: 0,
                     behavior: 'smooth'
                 });
             });
-            
+
             document.querySelectorAll('.scroll-to').forEach(link => {
-                link.addEventListener('click', function(e) {
+                link.addEventListener('click', function (e) {
                     e.preventDefault();
                     const targetId = this.getAttribute('href');
                     const targetElement = document.querySelector(targetId);
-                    
+
                     if (targetElement) {
                         targetElement.scrollIntoView({
                             behavior: 'smooth',
@@ -1321,14 +1711,14 @@
                     }
                 });
             });
-            
+
             const form = document.getElementById('requestForm');
-            form.addEventListener('submit', function(e) {
+            form.addEventListener('submit', function (e) {
                 e.preventDefault();
-                
+
                 const formData = new FormData(this);
                 const data = Object.fromEntries(formData);
-                
+
                 const emailBody = `
 New Vehicle Request - Ka Transport Logistics
 
@@ -1343,30 +1733,30 @@ ${data.requirements || 'Not specified'}
 
 Submitted: ${new Date().toLocaleString()}
                 `;
-                
+
                 const subject = encodeURIComponent('New Vehicle Request - Ka Transport Logistics');
                 const body = encodeURIComponent(emailBody);
                 const email = 'kariyakaliammanconsulting@gmail.com';
-                
+
                 window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
-                
+
                 const submitBtn = this.querySelector('button[type="submit"]');
                 const originalText = submitBtn.innerHTML;
                 submitBtn.innerHTML = '<i class="fas fa-check"></i> Request Sent!';
                 submitBtn.classList.add('btn-success');
-                
+
                 setTimeout(() => {
                     submitBtn.innerHTML = originalText;
                     submitBtn.classList.remove('btn-success');
                     form.reset();
                 }, 3000);
             });
-            
+
             const tooltips = document.querySelectorAll('[data-bs-toggle="tooltip"]');
             tooltips.forEach(tooltip => {
                 new bootstrap.Tooltip(tooltip);
             });
-            
+
             let lastScrollTime = 0;
             window.addEventListener('scroll', () => {
                 const currentTime = Date.now();
@@ -1375,10 +1765,10 @@ Submitted: ${new Date().toLocaleString()}
                     AOS.refresh();
                 }
             });
-            
+
             function handleResize() {
                 AOS.refresh();
-                
+
                 const particles = document.querySelectorAll('.particle');
                 if (window.innerWidth < 768) {
                     particles.forEach(p => p.style.display = 'none');
@@ -1386,10 +1776,74 @@ Submitted: ${new Date().toLocaleString()}
                     particles.forEach(p => p.style.display = 'block');
                 }
             }
-            
+
             window.addEventListener('resize', handleResize);
             handleResize();
         });
     </script>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
+        import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyC_6yF-tZHsxFgjNwy5UhzaDV6As2G5q8A",
+            authDomain: "examportal-e0c66.firebaseapp.com",
+            projectId: "examportal-e0c66",
+            storageBucket: "examportal-e0c66.firebasestorage.app",
+            messagingSenderId: "586299697200",
+            appId: "1:586299697200:web:cc2d5c94a3c46247daa5f5",
+            measurementId: "G-MZP15VT7SJ"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // Booking Form Logic
+        const bookingForm = document.getElementById('bookingForm');
+        const bookingContainer = document.getElementById('bookingFormContainer');
+        const successOverlay = document.getElementById('bookingSuccess');
+
+        bookingForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const submitBtn = bookingForm.querySelector('button[type="submit"]');
+            const originalBtnText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+            submitBtn.disabled = true;
+
+            const formData = new FormData(bookingForm);
+            const bookingData = {
+                name: formData.get('name'),
+                phone: formData.get('phone'),
+                pickup: formData.get('pickup'),
+                drop: formData.get('drop'),
+                vehicle: formData.get('vehicle'),
+                date: formData.get('date'),
+                details: formData.get('details'),
+                timestamp: serverTimestamp(),
+                status: 'new'
+            };
+
+            try {
+                const docRef = await addDoc(collection(db, "bookings"), bookingData);
+                console.log("Document written with ID: ", docRef.id);
+
+                // Show success animation
+                bookingContainer.style.display = 'none';
+                successOverlay.style.display = 'block';
+
+                // Scroll to success message
+                successOverlay.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+            } catch (e) {
+                console.error("Error adding document: ", e);
+                alert("Something went wrong. Please try again or call us directly.");
+                submitBtn.innerHTML = originalBtnText;
+                submitBtn.disabled = false;
+            }
+        });
+    </script>
 </body>
+
 </html>
